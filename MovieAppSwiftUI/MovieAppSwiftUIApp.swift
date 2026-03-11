@@ -13,7 +13,7 @@ struct MovieAppSwiftUIApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            HomeScreen()
         }
     }
 }
