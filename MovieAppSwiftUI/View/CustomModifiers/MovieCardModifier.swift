@@ -7,8 +7,9 @@
 
 import Foundation
 import SwiftUI
+import Kingfisher
 
-extension Image {
+extension KFImage {
     func movieCardImageStyle() -> some View {
         self
             .resizable()

@@ -10,10 +10,15 @@ import CoreData
 
 @main
 struct MovieAppSwiftUIApp: App {
-
+    
+    let viewModel: HomeViewModel = {
+        let repository = MovieRepository()
+        return HomeViewModel(repository: repository)
+    }()
+    
     var body: some Scene {
         WindowGroup {
-            HomeScreen()
+            HomeScreen(viewModel: viewModel)
         }
     }
 }

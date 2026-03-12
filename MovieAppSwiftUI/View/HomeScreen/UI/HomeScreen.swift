@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct HomeScreen: View {
+    
+    @StateObject var viewModel = HomeViewModel()
     @State private var selectedTab = 0
     var body: some View {
         ZStack(alignment: .bottom){
@@ -21,7 +23,12 @@ struct HomeScreen: View {
             }
             tabBar
         }
+        
+        .onAppear {
+            viewModel.loadMovies()
+        }
     }
+    
     
     /// This is the code for the header section of screen that containes the following elements: Username text , karangmal text, search button and account button. The username text and karangmal text. are on the left side of the screen. The buttons are on the right side.
     
@@ -90,7 +97,7 @@ struct HomeScreen: View {
     }
     
     /// This is the code for the recommended movie section of screen that containes the following elements: Text to show recommended movies and a reusable component MovieCard that shows the poster and title of movie.
-
+    
     var recomendedSection: some View {
         
         VStack{
@@ -102,18 +109,15 @@ struct HomeScreen: View {
                 Spacer()
                 Text("See All >").foregroundStyle(Color.red)
             }
-            VStack{
+            
                 let rows: [GridItem] = [GridItem(.fixed(200))]
                 ScrollView(.horizontal, showsIndicators: false){
                     LazyHGrid(rows: rows, spacing: 20) {
-                        ForEach(MockData.recommendedMovies) { movie in
-                            VStack{
-                                MovieCard(movie: movie)
-                            }
+                        ForEach(viewModel.movies, id: \.id) { movie in
+                            MovieCard(movie: movie)
                         }
                     }
                 }
-            }
         }.padding()
     }
     
@@ -164,11 +168,11 @@ struct HomeScreen: View {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             ) :
-            LinearGradient(
-                gradient: Gradient(colors: [Color.black, Color.gray]),
-                startPoint: .leading,
-                endPoint: .trailing
-            )
+                LinearGradient(
+                    gradient: Gradient(colors: [Color.black, Color.gray]),
+                    startPoint: .leading,
+                    endPoint: .trailing
+                )
         )
         .cornerRadius(30)
     }

@@ -18,7 +18,7 @@ enum TabbedItems: Int, CaseIterable{
         case .home:
             return "Home"
         case .trailer:
-            return "Trailer"
+            return "Play"
         case .book:
             return "Book"
         case .more:
