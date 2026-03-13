@@ -8,12 +8,23 @@
 import SwiftUI
 
 struct MovieDetailScreen: View {
+    
+    let movieId : Int
+    @StateObject var viewModel : MovieDetailViewModel
+    
+    init(movieId: Int) {
+        self.movieId = movieId
+        _viewModel = .init(wrappedValue: MovieDetailViewModel(movieId: movieId))
+    }
+   
+    
     var body: some View {
         ZStack(alignment: .top){
             Color.background.edgesIgnoringSafeArea(.all)
             Image("EvilDeadPoster")
                 .moviePosterImageStyle(width: 400, height: 480)
                 .offset(y: -60)
+                .ignoresSafeArea()
             VStack{
                 header
                 Spacer()
@@ -30,6 +41,10 @@ struct MovieDetailScreen: View {
                  .cornerRadius(40)
                 bookButton
             }.padding(.horizontal, Spacing.screenEdge)
+        }
+        .onAppear(){
+            viewModel.loadMovieDetail()
+            viewModel.loadCast()
         }
         
     }
@@ -58,10 +73,10 @@ struct MovieDetailScreen: View {
     var titleSection: some View {
         HStack{
             VStack(alignment: .leading){
-                Text("Evil Dead Rise")
+                Text(viewModel.movieDetail?.title ?? "Loading...")
                     .textStyle(fontSize: FontSize.title)
                     .bold()
-                Text("Horror 2D.3D.4D")
+                Text(viewModel.movieDetail?.genres.first?.name ?? "Loading...")
                     .textStyle(fontSize: FontSize.title)
             }
             Spacer()
@@ -100,14 +115,14 @@ struct MovieDetailScreen: View {
                     Text("Duration")
                         .textStyle(fontSize: FontSize.body)
                         .padding(.vertical, Spacing.extraSmall)
-                    Text("1 hr 38 min").textStyle(fontSize: FontSize.body)
+                    Text(String(viewModel.movieDetail?.runtime ?? 0) + "min").textStyle(fontSize: FontSize.body)
                 }
                 Spacer()
                 VStack(alignment: .leading){
                     Text("Release Date")
                         .textStyle(fontSize: FontSize.body)
                         .padding(.vertical, Spacing.extraSmall)
-                    Text("21 April 2025")
+                    Text(viewModel.movieDetail?.releaseDate ?? "Loading..")
                         .textStyle(fontSize: FontSize.body)
                 }
             }.padding(.vertical, Spacing.extraSmall)
@@ -126,7 +141,7 @@ struct MovieDetailScreen: View {
                 .textStyle(fontSize: FontSize.title)
                 .padding(.vertical, Spacing.extraSmall)
                 .bold()
-            Text("Evil Dead is a 2013 American supernatural horror film directed by Fede Álvarez who co-wrote the screenplay with Rodo Sayagues. Dubbe a re-imagining of ")
+            Text(viewModel.movieDetail?.overview ?? "Loading...")
                 .textStyle(fontSize: FontSize.body)
                 .fixedSize(horizontal: false, vertical: true)
                
@@ -142,14 +157,9 @@ struct MovieDetailScreen: View {
             let rows: [GridItem] = [GridItem(.fixed(100))]
             ScrollView(.horizontal, showsIndicators: false){
                 LazyHGrid(rows: rows) {
-                    Image("Aquaman")
-                        .moviePosterImageStyle(width: 100, height: 100)
-                    Image("EvilDeadPoster")
-                        .moviePosterImageStyle(width: 100, height: 100)
-                    Image("Salaar")
-                        .moviePosterImageStyle(width: 100, height: 100)
-                    Image("Flash")
-                        .moviePosterImageStyle(width: 100, height: 100)
+                    ForEach(viewModel.castList, id: \.id) { cast in
+                       CastImage(cast: cast)
+                    }
                 }
             }
         }
@@ -176,6 +186,3 @@ struct MovieDetailScreen: View {
     }
 }
    
-#Preview {
-    MovieDetailScreen()
-}

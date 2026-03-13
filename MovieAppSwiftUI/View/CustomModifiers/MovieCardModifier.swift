@@ -10,11 +10,11 @@ import SwiftUI
 import Kingfisher
 
 extension KFImage {
-    func movieCardImageStyle() -> some View {
+    func movieCardImageStyle(width: CGFloat = 150, height: CGFloat = 180) -> some View {
         self
             .resizable()
             .aspectRatio(contentMode: .fill)
-            .frame(width: 150, height: 180)
+            .frame(width: width, height: height)
             .cornerRadius(30)
             .clipped()
     }

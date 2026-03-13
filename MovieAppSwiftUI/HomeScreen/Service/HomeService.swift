@@ -28,7 +28,7 @@ class HomeService: HomeServiceProtocol {
     func fetchMovies(completion: @escaping (Result<[MovieModel], Error>) -> Void) {
         
         let apiKey = "9b171df651373fbef57d316b5b943cdf"
-        let urlString = "https://api.themoviedb.org/3/movie/popula?api_key=\(apiKey)"
+        let urlString = "https://api.themoviedb.org/3/movie/popular?api_key=\(apiKey)"
         
         guard let url = URL(string: urlString) else { return }
         

@@ -12,13 +12,14 @@ import CoreData
 struct MovieAppSwiftUIApp: App {
     
     let viewModel: HomeViewModel = {
-        let repository = MovieRepository()
-        return HomeViewModel(repository: repository)
+        return HomeViewModel()
     }()
     
     var body: some Scene {
         WindowGroup {
-            HomeScreen(viewModel: viewModel)
+            NavigationStack {
+                HomeScreen(viewModel: viewModel)
+               }
         }
     }
 }
