@@ -19,7 +19,7 @@ struct MovieAppSwiftUIApp: App {
         WindowGroup {
             NavigationStack {
                 HomeScreen(viewModel: viewModel)
-               }
+            }
         }
     }
 }

@@ -36,7 +36,6 @@ class HomeViewModel: ObservableObject {
                 }
                 catch let movieError {
                     self.errorMessage = movieError.localizedDescription
-                    print(movieError)
                 }
             }
         }
