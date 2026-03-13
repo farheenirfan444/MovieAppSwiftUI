@@ -9,18 +9,19 @@ import Foundation
 import SwiftUI
 
 struct HeaderButtonStyle: ViewModifier {
+    let padding: CGFloat
     func body(content: Content) -> some View {
         content
             .foregroundStyle(Color.white)
-            .padding(Spacing.small)
+            .padding(padding)
             .background(Color.cardBackground)
             .clipShape(Circle())
     }
 }
 
 extension View {
-    func headerButtonStyle() -> some View {
-        self.modifier(HeaderButtonStyle())
+    func headerButtonStyle(padding: CGFloat) -> some View {
+        self.modifier(HeaderButtonStyle(padding: padding))
     }
 }
 
